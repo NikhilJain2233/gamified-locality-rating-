@@ -1,62 +1,97 @@
 # Store Rating Platform
 
-A full-stack web application that allows users to submit and manage ratings for registered stores. The platform features a secure, role-based authentication system with distinct dashboards and functionalities for System Administrators, Normal Users, and Store Owners.
+A role-based store discovery and rating backend with administrator, normal-user,
+and store-owner workflows.
 
-## 🛠️ Tech Stack
+## Problem
 
-*   **Frontend:** React.js
-*   **Backend:** Express.js (Node.js)
-*   **Database:** PostgreSQL
+The project organizes users and stores into a rating system where permissions
+and analytics differ by role.
 
----
+## Implemented Features
 
-## ✨ Key Features
+- Role-based authentication middleware
+- Administrator user and store management
+- Normal-user store discovery and rating
+- Store-owner rating analytics
+- Password updates
+- Request validation and centralized error handling
 
-### 🛡️ System Administrator
-*   **Dashboard Analytics:** View real-time statistics including the total number of users, stores, and submitted ratings.
-*   **User & Store Management:** Create new normal users, admin users, and add new stores to the platform.
-*   **Advanced Listings:** View comprehensive lists of stores and users. 
-*   **Sorting & Filtering:** Apply dynamic filters (by Name, Email, Address, Role) and sort all tables in ascending/descending order.
-*   **User Details:** Inspect detailed profiles of all users. If the user is a Store Owner, their store's rating is also displayed.
+## Architecture
 
-### 🍄 Normal User
-*   **Authentication:** Secure sign-up and login functionality.
-*   **Store Discovery:** Browse all registered stores and search specifically by Name or Address.
-*   **Rating System:** 
-    *   View the overall rating for each store.
-    *   Submit a new rating (1 to 5) for any store.
-    *   View and modify previously submitted ratings.
-*   **Profile Management:** Update account password securely.
+```mermaid
+flowchart LR
+  Client[Frontend client] --> API[Express REST API]
+  API --> Auth[JWT and role middleware]
+  Auth --> Controllers[Controllers]
+  Controllers --> Models[Data models]
+  Models --> PostgreSQL[(PostgreSQL)]
+```
 
-### ⚔️ Store Owner
-*   **Store Analytics:** View the calculated average rating of their specific store.
-*   **Customer Insights:** View a detailed list of all normal users who have submitted ratings for their store.
-*   **Profile Management:** Update account password securely.
+## Technology Stack
 
----
+- JavaScript
+- Node.js and Express.js
+- PostgreSQL
+- JWT
+- Input and role middleware
 
-## 📋 Form Validations
+The repository currently contains the backend implementation. A packaged
+frontend is not present in this repository snapshot.
 
-The application enforces strict backend and frontend validation rules to ensure data integrity:
+## Directory Structure
 
-*   **Name:** Minimum 20 characters, Maximum 60 characters.
-*   **Address:** Maximum 400 characters.
-*   **Password:** 8 to 16 characters. Must contain at least one uppercase letter and one special character.
-*   **Email:** Must follow standard email validation rules.
+```text
+config/
+controllers/
+middlewares/
+models/
+prisma/
+routes/
+utils/
+validators/
+server.js
+```
 
----
+## Installation
 
-## 🚀 Getting Started
+Prerequisites:
 
-Follow these instructions to get a local copy of the project up and running.
+- Node.js and npm
+- PostgreSQL
 
-### Prerequisites
-*   Node.js (v16 or higher)
-*   PostgreSQL installed and running on your local machine.
+No root `package.json` is currently present, so dependency installation and
+start scripts must be restored or documented before this repository can be run
+directly from a clean checkout.
 
-### Installation
+Create `config/.env` from `.env.example` and replace placeholders:
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/your-username/store-rating-platform.git
-   cd store-rating-platform
+```text
+DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DATABASE
+JWT_SECRET=a-long-random-secret
+JWT_EXPIRES_IN=1d
+PORT=5000
+CLIENT_URL=http://localhost:5173
+```
+
+Never commit real database credentials, JWT secrets, SMTP credentials, or app
+passwords.
+
+## Testing
+
+Automated tests are not currently present.
+
+## Known Limitations
+
+- The repository snapshot lacks a root dependency manifest.
+- The frontend is not included.
+- Prisma seed and migration workflows should be verified before setup
+  instructions are treated as reproducible.
+- No CI workflow or test suite is included.
+
+## Future Improvements
+
+- Add a package manifest and lockfile
+- Add API and database integration tests
+- Document migrations and seeds
+- Add CI build and test verification
